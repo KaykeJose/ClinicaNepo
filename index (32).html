@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clínica Nepomuceno | Estética & Laser — Brasília-DF</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* ============ TOKENS ============ */
+  :root{
+    --gold: #C9A227;
+    --gold-deep: #9C7A16;
+    --gold-light: #E4C567;
+    --cream: #FBF7F0;
+    --beige: #F0E6D6;
+    --beige-deep: #E4D5B8;
+    --white: #FFFFFF;
+    --ink: #2A2318;
+    --ink-soft: #6E6250;
+    --line: rgba(42,35,24,0.10);
+    --shadow: 0 20px 50px -25px rgba(42,35,24,0.35);
+    --ease: cubic-bezier(.22,1,.36,1);
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Inter', sans-serif;
+    color:var(--ink);
+    background:var(--cream);
+    line-height:1.6;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.serif{font-family:'Playfair Display', serif; font-weight:600; letter-spacing:-0.01em;}
+  img{max-width:100%; display:block;}
+  a{color:inherit; text-decoration:none;}
+  button{font-family:inherit; cursor:pointer; border:none; background:none;}
+  ul{list-style:none;}
+  .container{width:100%; max-width:1180px; margin:0 auto; padding:0 24px;}
+  section{position:relative;}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important; scroll-behavior:auto !important;}
+  }
+
+  /* subtle paper texture */
+  .texture{
+    position:absolute; inset:0; pointer-events:none; opacity:0.5; mix-blend-mode:multiply;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.79  0 0 0 0 0.64  0 0 0 0 0.15  0 0 0 0.035 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* ============ LIGHT-RING SIGNATURE MOTIF ============ */
+  .ring-motif{position:absolute; pointer-events:none; opacity:0.55;}
+  .ring-motif circle{fill:none; stroke:var(--gold); stroke-width:1;}
+
+  /* scroll progress beam — laser thread through the page */
+  .beam-track{
+    position:fixed; top:0; right:18px; width:2px; height:100vh; z-index:60;
+    background:linear-gradient(var(--line), var(--line)); pointer-events:none;
+  }
+  .beam-fill{
+    position:absolute; top:0; left:0; width:100%; height:0%;
+    background:linear-gradient(var(--gold-light), var(--gold));
+    box-shadow:0 0 10px 1px rgba(201,162,39,0.6);
+    transition:height 0.08s linear;
+  }
+  @media (max-width:860px){ .beam-track{display:none;} }
+
+  /* ============ NAV ============ */
+  header.nav{
+    position:fixed; top:0; left:0; right:0; z-index:50;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:20px 32px;
+    background:rgba(251,247,240,0.0);
+    transition:background 0.4s var(--ease), padding 0.4s var(--ease), box-shadow 0.4s var(--ease);
+  }
+  header.nav.scrolled{
+    background:rgba(251,247,240,0.92); backdrop-filter:blur(10px);
+    padding:12px 32px; box-shadow:0 1px 0 var(--line);
+  }
+  .logo{font-family:'Playfair Display',serif; font-size:1.15rem; font-weight:600; letter-spacing:0.02em;}
+  .logo span{color:var(--gold-deep);}
+  .nav-links{display:flex; gap:32px; font-size:0.88rem; letter-spacing:0.02em;}
+  .nav-links a{position:relative; padding-bottom:4px;}
+  .nav-links a::after{
+    content:''; position:absolute; left:0; bottom:0; width:0; height:1px; background:var(--gold);
+    transition:width 0.35s var(--ease);
+  }
+  .nav-links a:hover::after{width:100%;}
+  .nav-cta{
+    padding:10px 20px; border:1px solid var(--gold); border-radius:999px; font-size:0.82rem;
+    transition:all 0.3s var(--ease);
+  }
+  .nav-cta:hover{background:var(--gold); color:var(--white);}
+  .nav-toggle{display:none;}
+  @media (max-width:860px){
+    .nav-links{display:none;}
+    .nav-toggle{display:block; width:22px; height:16px; position:relative;}
+    .nav-toggle span{position:absolute; left:0; right:0; height:1.5px; background:var(--ink); transition:0.3s;}
+    .nav-toggle span:nth-child(1){top:0;} .nav-toggle span:nth-child(2){top:7px;} .nav-toggle span:nth-child(3){top:14px;}
+  }
+
+  /* ============ HERO ============ */
+  .hero{
+    min-height:100vh; display:flex; align-items:center;
+    padding:120px 0 60px;
+    position:relative;
+    background:radial-gradient(ellipse at 80% 20%, var(--beige) 0%, var(--cream) 60%);
+  }
+  .hero .container{
+    display:grid; grid-template-columns:1.05fr 0.95fr; gap:48px; align-items:center;
+  }
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:10px;
+    font-size:0.72rem; letter-spacing:0.18em; text-transform:uppercase; color:var(--gold-deep);
+    font-weight:600; margin-bottom:22px;
+    opacity:0; transform:translateY(14px); animation:riseIn 0.9s var(--ease) 0.15s forwards;
+  }
+  .eyebrow::before{content:''; width:26px; height:1px; background:var(--gold);}
+  .hero h1{
+    font-size:clamp(2.4rem, 4.6vw, 3.7rem); line-height:1.08; margin-bottom:22px; color:var(--ink);
+    opacity:0; transform:translateY(20px); animation:riseIn 1s var(--ease) 0.3s forwards;
+  }
+  .hero h1 em{font-style:italic; color:var(--gold-deep);}
+  .hero p.lead{
+    font-size:1.08rem; color:var(--ink-soft); max-width:460px; margin-bottom:34px;
+    opacity:0; transform:translateY(20px); animation:riseIn 1s var(--ease) 0.45s forwards;
+  }
+  .cta-row{display:flex; gap:16px; flex-wrap:wrap; opacity:0; transform:translateY(20px); animation:riseIn 1s var(--ease) 0.6s forwards;}
+  .btn{
+    display:inline-flex; align-items:center; gap:10px; padding:15px 28px; border-radius:999px;
+    font-size:0.92rem; font-weight:600; transition:all 0.35s var(--ease); white-space:nowrap;
+  }
+  .btn-primary{background:var(--gold); color:var(--white); box-shadow:0 12px 24px -10px rgba(201,162,39,0.55);}
+  .btn-primary:hover{background:var(--gold-deep); transform:translateY(-2px); box-shadow:0 16px 28px -10px rgba(156,122,22,0.6);}
+  .btn-ghost{border:1px solid var(--line); color:var(--ink); background:var(--white);}
+  .btn-ghost:hover{border-color:var(--gold); color:var(--gold-deep); transform:translateY(-2px);}
+  .btn svg{width:16px; height:16px; transition:transform 0.3s var(--ease);}
+  .btn:hover svg{transform:translateX(3px);}
+
+  .hero-visual{
+    position:relative; aspect-ratio:1/1.1; display:flex; align-items:center; justify-content:center;
+    opacity:0; animation:fadeIn 1.2s var(--ease) 0.5s forwards;
+  }
+  .hero-visual svg{width:100%; height:100%; overflow:visible;}
+  .ring-draw circle{
+    fill:none; stroke:var(--gold); stroke-width:1.1;
+    stroke-dasharray:900; stroke-dashoffset:900;
+    animation:drawRing 2.4s var(--ease) forwards;
+  }
+  .ring-draw circle:nth-child(2){animation-delay:0.15s; stroke:var(--gold-deep); opacity:0.75;}
+  .ring-draw circle:nth-child(3){animation-delay:0.3s; stroke:var(--gold-light); opacity:0.6;}
+  .hero-portrait{
+    position:absolute; inset:12%; border-radius:50%;
+    background:
+      radial-gradient(circle at 32% 28%, rgba(255,255,255,0.9), transparent 45%),
+      linear-gradient(160deg, var(--beige-deep), var(--beige) 60%, var(--cream));
+    box-shadow: inset 0 0 60px rgba(201,162,39,0.18), var(--shadow);
+    display:flex; align-items:center; justify-content:center;
+  }
+  .hero-portrait .mark{width:34%; opacity:0.9;}
+  .hero-float-tag{
+    position:absolute; bottom:6%; left:-4%; background:var(--white); border-radius:16px;
+    padding:14px 18px; box-shadow:var(--shadow); display:flex; align-items:center; gap:12px;
+    animation:floatTag 5s ease-in-out infinite;
+  }
+  .hero-float-tag .dot{width:9px; height:9px; border-radius:50%; background:var(--gold); flex:none;}
+  .hero-float-tag strong{display:block; font-size:0.86rem;}
+  .hero-float-tag span{font-size:0.74rem; color:var(--ink-soft);}
+
+  @keyframes riseIn{to{opacity:1; transform:translateY(0);}}
+  @keyframes fadeIn{to{opacity:1;}}
+  @keyframes drawRing{to{stroke-dashoffset:0;}}
+  @keyframes floatTag{0%,100%{transform:translateY(0);} 50%{transform:translateY(-10px);}}
+
+  @media (max-width:960px){
+    .hero .container{grid-template-columns:1fr; text-align:left;}
+    .hero-visual{max-width:340px; margin:20px auto 0;}
+    .hero{padding-top:100px;}
+  }
+
+  /* ============ HERO PHOTO (tela 1 — estilo referência) ============ */
+  .hero-photo{
+    min-height:100vh; display:flex; align-items:center; position:relative;
+    padding:110px 0 0;
+    background:var(--cream);
+    overflow:hidden;
+  }
+  .hero-photo .container{
+    display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:0; height:100%;
+  }
+  .hp-copy{padding:40px 0 60px;}
+  .hp-copy .eyebrow{opacity:0; transform:translateY(14px); animation:riseIn 0.9s var(--ease) 0.15s forwards;}
+  .hp-copy h1{
+    font-size:clamp(2.6rem, 4.9vw, 4.1rem); line-height:1.06; margin-bottom:22px; color:var(--ink);
+    opacity:0; transform:translateY(20px); animation:riseIn 1s var(--ease) 0.3s forwards;
+  }
+  .hp-copy h1 em{font-style:italic; color:var(--gold-deep);}
+  .hp-copy p.lead{
+    font-size:1.08rem; color:var(--ink-soft); max-width:420px; margin-bottom:34px;
+    opacity:0; transform:translateY(20px); animation:riseIn 1s var(--ease) 0.45s forwards;
+  }
+  .hp-cta-row{display:flex; gap:14px; flex-wrap:wrap; margin-bottom:46px; opacity:0; transform:translateY(20px); animation:riseIn 1s var(--ease) 0.6s forwards;}
+  .btn-dark{background:var(--ink); color:var(--white);}
+  .btn-dark:hover{background:#000; transform:translateY(-2px);}
+  .hp-icons{
+    display:flex; gap:34px; flex-wrap:wrap;
+    opacity:0; transform:translateY(20px); animation:riseIn 1s var(--ease) 0.75s forwards;
+  }
+  .hp-icon-item{display:flex; align-items:center; gap:10px; max-width:160px;}
+  .hp-icon-item .hp-ico{
+    flex:none; width:34px; height:34px; border-radius:50%; background:var(--beige);
+    display:flex; align-items:center; justify-content:center;
+  }
+  .hp-icon-item .hp-ico svg{width:16px; height:16px; stroke:var(--gold-deep);}
+  .hp-icon-item span{font-size:0.76rem; color:var(--ink-soft); line-height:1.3;}
+
+  .hp-visual{
+    position:relative; height:100%; min-height:560px; display:flex; align-items:flex-end; justify-content:center;
+    opacity:0; animation:fadeIn 1.3s var(--ease) 0.4s forwards;
+  }
+  .hp-photo-frame{
+    position:relative; width:100%; height:88vh; max-height:820px; overflow:hidden;
+    border-radius:28px 28px 0 0;
+  }
+  .hp-photo-frame img{
+    width:100%; height:100%; object-fit:cover; object-position:center 15%;
+    transform:scale(1.04);
+    animation:breathe 7s ease-in-out infinite;
+  }
+  .hp-photo-frame::after{
+    content:''; position:absolute; inset:0; pointer-events:none;
+    background:linear-gradient(180deg, rgba(251,247,240,0) 60%, rgba(251,247,240,0.15) 100%);
+  }
+  .hp-glow{
+    position:absolute; top:8%; left:-6%; width:220px; height:220px; border-radius:50%;
+    background:radial-gradient(circle, rgba(201,162,39,0.28), transparent 70%);
+    filter:blur(6px); pointer-events:none; animation:floatTag 6s ease-in-out infinite;
+  }
+  .scroll-hint{
+    position:absolute; bottom:22px; left:50%; transform:translateX(-50%);
+    display:flex; flex-direction:column; align-items:center; gap:8px; z-index:3;
+    opacity:0; animation:fadeIn 1s var(--ease) 1.4s forwards;
+  }
+  .scroll-hint span{font-size:0.68rem; letter-spacing:0.16em; text-transform:uppercase; color:var(--ink-soft);}
+  .scroll-hint .line{width:1px; height:34px; background:var(--line); position:relative; overflow:hidden;}
+  .scroll-hint .line::after{
+    content:''; position:absolute; top:-100%; left:0; width:100%; height:100%; background:var(--gold);
+    animation:scrollLine 1.8s ease-in-out infinite;
+  }
+
+  @keyframes breathe{0%,100%{transform:scale(1.04);} 50%{transform:scale(1.085);}}
+  @keyframes scrollLine{0%{top:-100%;} 50%{top:0%;} 100%{top:100%;}}
+
+  @media (max-width:960px){
+    .hero-photo .container{grid-template-columns:1fr;}
+    .hp-visual{order:-1; min-height:340px; margin-top:20px;}
+    .hp-photo-frame{height:44vh; border-radius:24px;}
+    .hp-copy{padding-bottom:36px;}
+    .hp-icons{gap:20px;}
+    .scroll-hint{display:none;}
+  }
+
+  /* ============ BENEFITS BAR ============ */
+  .benefits{
+    background:var(--white); border-top:1px solid var(--line); border-bottom:1px solid var(--line);
+    padding:38px 0;
+  }
+  .benefits .container{
+    display:grid; grid-template-columns:repeat(4,1fr); gap:20px;
+  }
+  .benefit-item{
+    display:flex; align-items:center; gap:14px; padding:14px; border-radius:14px;
+    transition:transform 0.35s var(--ease), background 0.35s var(--ease);
+  }
+  .benefit-item:hover{background:var(--cream); transform:translateY(-4px);}
+  .benefit-icon{
+    flex:none; width:44px; height:44px; border-radius:50%; background:var(--beige);
+    display:flex; align-items:center; justify-content:center; transition:all 0.4s var(--ease);
+  }
+  .benefit-item:hover .benefit-icon{background:var(--gold); transform:rotate(-8deg) scale(1.06);}
+  .benefit-icon svg{width:20px; height:20px; stroke:var(--gold-deep); transition:stroke 0.4s;}
+  .benefit-item:hover .benefit-icon svg{stroke:var(--white);}
+  .benefit-item h4{font-size:0.92rem; font-weight:600; margin-bottom:2px;}
+  .benefit-item p{font-size:0.78rem; color:var(--ink-soft);}
+  @media (max-width:860px){
+    .benefits .container{grid-template-columns:repeat(2,1fr);}
+  }
+
+  /* ============ SECTION HEADERS ============ */
+  .section-pad{padding:100px 0;}
+  .section-head{max-width:620px; margin-bottom:56px;}
+  .section-head .eyebrow{position:static; display:inline-flex; opacity:1; transform:none; animation:none;}
+  .section-head h2{font-size:clamp(1.9rem, 3.4vw, 2.6rem); margin-top:10px; color:var(--ink);}
+  .section-head p{color:var(--ink-soft); margin-top:14px; font-size:1rem;}
+  .divider-ring{width:56px; height:56px; margin-bottom:18px; opacity:0.9;}
+  .divider-ring circle{fill:none; stroke:var(--gold); stroke-width:1;}
+
+  .reveal{opacity:0; transform:translateY(28px); transition:opacity 0.8s var(--ease), transform 0.8s var(--ease);}
+  .reveal.in-view{opacity:1; transform:translateY(0);}
+
+  /* ============ SERVICES ============ */
+  .services{background:var(--beige);}
+  .service-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:24px;}
+  .service-card{
+    background:var(--white); border-radius:20px; padding:34px 30px; position:relative; overflow:hidden;
+    border:1px solid transparent; cursor:pointer;
+    transition:transform 0.45s var(--ease), box-shadow 0.45s var(--ease), border-color 0.45s var(--ease);
+  }
+  .service-card:hover{transform:translateY(-8px); box-shadow:var(--shadow); border-color:var(--gold-light);}
+  .service-num{font-family:'Playfair Display',serif; font-size:0.78rem; color:var(--gold); letter-spacing:0.1em;}
+  .service-icon{
+    width:52px; height:52px; border-radius:50%; background:var(--cream); display:flex; align-items:center; justify-content:center;
+    margin:16px 0 20px; transition:background 0.4s var(--ease);
+  }
+  .service-card:hover .service-icon{background:var(--beige-deep);}
+  .service-icon svg{width:24px; height:24px; stroke:var(--gold-deep);}
+  .service-card h3{font-size:1.28rem; margin-bottom:10px;}
+  .service-card > p{font-size:0.92rem; color:var(--ink-soft);}
+  .service-more{
+    max-height:0; overflow:hidden; transition:max-height 0.5s var(--ease), margin-top 0.5s var(--ease); margin-top:0;
+  }
+  .service-card.open .service-more{max-height:220px; margin-top:16px;}
+  .service-more ul{border-top:1px solid var(--line); padding-top:14px;}
+  .service-more li{font-size:0.86rem; color:var(--ink-soft); padding:4px 0 4px 18px; position:relative;}
+  .service-more li::before{content:''; position:absolute; left:0; top:12px; width:8px; height:1px; background:var(--gold);}
+  .service-toggle{
+    display:inline-flex; align-items:center; gap:6px; font-size:0.82rem; color:var(--gold-deep); font-weight:600; margin-top:18px;
+  }
+  .service-toggle svg{width:13px; height:13px; transition:transform 0.4s var(--ease);}
+  .service-card.open .service-toggle svg{transform:rotate(180deg);}
+  @media (max-width:960px){ .service-grid{grid-template-columns:1fr;} }
+
+  /* ============ QUIZ ============ */
+  .quiz-section{background:var(--ink); color:var(--beige); position:relative; overflow:hidden;}
+  .quiz-section .ring-motif circle{stroke:var(--gold-light);}
+  .quiz-section .section-head p{color:rgba(240,230,214,0.7);}
+  .quiz-section .section-head h2{color:var(--white);}
+  .quiz-section .eyebrow{color:var(--gold-light);}
+  .quiz-section .eyebrow::before{background:var(--gold-light);}
+
+  .quiz-box{
+    background:rgba(255,255,255,0.04); border:1px solid rgba(228,197,103,0.25); border-radius:24px;
+    padding:44px; backdrop-filter:blur(6px); max-width:720px; margin:0 auto;
+  }
+  .quiz-progress-wrap{margin-bottom:34px;}
+  .quiz-progress-track{height:3px; border-radius:3px; background:rgba(255,255,255,0.12); overflow:hidden; position:relative;}
+  .quiz-progress-fill{
+    height:100%; width:0%; border-radius:3px;
+    background:linear-gradient(90deg, var(--gold-deep), var(--gold-light));
+    box-shadow:0 0 12px 1px rgba(228,197,103,0.65);
+    transition:width 0.6s var(--ease);
+  }
+  .quiz-meta{display:flex; justify-content:space-between; font-size:0.76rem; letter-spacing:0.06em; color:rgba(240,230,214,0.55); margin-top:10px; text-transform:uppercase;}
+
+  .quiz-step{display:none;}
+  .quiz-step.active{display:block; animation:stepIn 0.5s var(--ease);}
+  @keyframes stepIn{from{opacity:0; transform:translateX(14px);} to{opacity:1; transform:translateX(0);}}
+  .quiz-step h3{font-size:1.4rem; color:var(--white); margin-bottom:22px; font-weight:600;}
+  .quiz-options{display:grid; gap:12px;}
+  .quiz-option{
+    text-align:left; border:1px solid rgba(255,255,255,0.14); border-radius:14px; padding:16px 20px;
+    font-size:0.96rem; color:var(--beige); transition:all 0.3s var(--ease); display:flex; align-items:center; justify-content:space-between;
+  }
+  .quiz-option:hover{border-color:var(--gold-light); background:rgba(228,197,103,0.08); transform:translateX(4px);}
+  .quiz-option svg{width:14px; height:14px; opacity:0; transition:opacity 0.3s;}
+  .quiz-option:hover svg{opacity:1;}
+
+  .quiz-result{display:none; text-align:center;}
+  .quiz-result.active{display:block; animation:stepIn 0.6s var(--ease);}
+  .quiz-result .ring-result{width:74px; height:74px; margin:0 auto 20px;}
+  .quiz-result .ring-result circle{fill:none; stroke:var(--gold-light); stroke-width:1.2;}
+  .quiz-result h3{color:var(--white); font-size:1.6rem; margin-bottom:6px;}
+  .quiz-result .result-tag{font-size:0.78rem; letter-spacing:0.14em; text-transform:uppercase; color:var(--gold-light); margin-bottom:18px; display:block;}
+  .quiz-result p{color:rgba(240,230,214,0.75); max-width:440px; margin:0 auto 28px; font-size:0.95rem;}
+  .quiz-restart{font-size:0.82rem; color:rgba(240,230,214,0.55); margin-top:18px; display:inline-block; text-decoration:underline; text-underline-offset:4px;}
+  .quiz-restart:hover{color:var(--gold-light);}
+
+  @media (max-width:640px){ .quiz-box{padding:28px 22px;} }
+
+  /* ============ SOCIAL PROOF ============ */
+  .proof-stats{
+    display:flex; gap:32px; flex-wrap:wrap; margin-bottom:52px; padding:26px 30px; background:var(--white);
+    border-radius:18px; border:1px solid var(--line);
+  }
+  .proof-stat strong{display:block; font-family:'Playfair Display',serif; font-size:1.7rem; color:var(--gold-deep);}
+  .proof-stat span{font-size:0.8rem; color:var(--ink-soft);}
+
+  .proof-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:24px;}
+  .proof-card{
+    background:var(--white); border-radius:20px; padding:30px; border:1px solid var(--line);
+    transition:transform 0.5s var(--ease), box-shadow 0.5s var(--ease);
+  }
+  .proof-card:hover{transform:translateY(-6px); box-shadow:var(--shadow);}
+  .proof-stars{display:flex; gap:3px; margin-bottom:16px;}
+  .proof-stars svg{width:14px; height:14px; fill:var(--gold);}
+  .proof-card p{font-size:0.94rem; color:var(--ink); font-style:italic; margin-bottom:20px;}
+  .proof-author{display:flex; align-items:center; gap:12px;}
+  .proof-avatar{width:38px; height:38px; border-radius:50%; background:var(--beige); flex:none; display:flex; align-items:center; justify-content:center; font-family:'Playfair Display',serif; color:var(--gold-deep); font-size:0.9rem;}
+  .proof-author strong{display:block; font-size:0.85rem;}
+  .proof-author span{font-size:0.74rem; color:var(--ink-soft);}
+  @media (max-width:960px){ .proof-grid{grid-template-columns:1fr;} .proof-stats{gap:24px;} }
+
+  /* ============ FINAL CTA ============ */
+  .final-cta{
+    background:linear-gradient(135deg, var(--beige) 0%, var(--cream) 55%, var(--white) 100%);
+    position:relative;
+  }
+  .final-wrap{
+    display:grid; grid-template-columns:1fr 1fr; gap:0; background:var(--white); border-radius:26px;
+    overflow:hidden; box-shadow:var(--shadow); border:1px solid var(--line);
+  }
+  .final-copy{padding:52px 48px; display:flex; flex-direction:column; justify-content:center;}
+  .final-copy h2{font-size:clamp(1.7rem,3vw,2.2rem); margin-bottom:16px;}
+  .final-copy p{color:var(--ink-soft); margin-bottom:26px; font-size:0.96rem;}
+  .whatsapp-direct{
+    display:inline-flex; align-items:center; gap:10px; background:#25D366; color:var(--white);
+    padding:15px 24px; border-radius:999px; font-weight:600; font-size:0.92rem; width:fit-content;
+    transition:transform 0.3s var(--ease), box-shadow 0.3s var(--ease);
+    box-shadow:0 12px 24px -10px rgba(37,211,102,0.5);
+  }
+  .whatsapp-direct:hover{transform:translateY(-2px) scale(1.02);}
+  .whatsapp-direct svg{width:18px; height:18px; fill:var(--white);}
+
+  .final-form{background:var(--ink); padding:52px 44px; color:var(--beige);}
+  .final-form h3{color:var(--white); font-size:1.15rem; margin-bottom:22px; font-weight:600;}
+  .field{margin-bottom:18px;}
+  .field label{display:block; font-size:0.76rem; letter-spacing:0.05em; text-transform:uppercase; color:rgba(240,230,214,0.6); margin-bottom:8px;}
+  .field input, .field select{
+    width:100%; padding:13px 14px; border-radius:10px; border:1px solid rgba(255,255,255,0.16);
+    background:rgba(255,255,255,0.04); color:var(--white); font-size:0.92rem; font-family:inherit;
+    transition:border-color 0.3s;
+  }
+  .field input:focus, .field select:focus{outline:none; border-color:var(--gold-light);}
+  .field input::placeholder{color:rgba(240,230,214,0.35);}
+  .submit-btn{
+    width:100%; padding:15px; border-radius:10px; background:var(--gold); color:var(--ink); font-weight:700;
+    font-size:0.94rem; margin-top:6px; transition:all 0.3s var(--ease);
+  }
+  .submit-btn:hover{background:var(--gold-light); transform:translateY(-2px);}
+  .form-note{font-size:0.74rem; color:rgba(240,230,214,0.45); margin-top:12px; text-align:center;}
+
+  @media (max-width:900px){
+    .final-wrap{grid-template-columns:1fr;}
+    .final-copy, .final-form{padding:40px 28px;}
+  }
+
+  /* ============ FOOTER ============ */
+  footer{background:var(--ink); color:rgba(240,230,214,0.7); padding:60px 0 26px;}
+  .footer-grid{display:grid; grid-template-columns:1.3fr 1fr 1fr; gap:40px; margin-bottom:44px;}
+  .footer-brand .logo{color:var(--white); margin-bottom:14px; display:block;}
+  .footer-brand p{font-size:0.88rem; max-width:280px; color:rgba(240,230,214,0.55);}
+  footer h5{color:var(--white); font-size:0.8rem; letter-spacing:0.08em; text-transform:uppercase; margin-bottom:16px;}
+  footer ul li{font-size:0.88rem; margin-bottom:10px; color:rgba(240,230,214,0.6);}
+  .social-row{display:flex; gap:12px; margin-top:18px;}
+  .social-row a{
+    width:36px; height:36px; border-radius:50%; border:1px solid rgba(255,255,255,0.18);
+    display:flex; align-items:center; justify-content:center; transition:all 0.3s var(--ease);
+  }
+  .social-row a:hover{background:var(--gold); border-color:var(--gold); transform:translateY(-3px);}
+  .social-row svg{width:15px; height:15px; stroke:var(--beige);}
+  .social-row a:hover svg{stroke:var(--ink);}
+  .footer-bottom{
+    border-top:1px solid rgba(255,255,255,0.1); padding-top:22px; display:flex; justify-content:space-between;
+    flex-wrap:wrap; gap:10px; font-size:0.76rem; color:rgba(240,230,214,0.4);
+  }
+  @media (max-width:760px){ .footer-grid{grid-template-columns:1fr; gap:32px;} }
+</style>
+</head>
+<body>
+
+<div class="beam-track"><div class="beam-fill" id="beamFill"></div></div>
+
+<header class="nav" id="siteNav">
+  <a href="#" class="logo">Nepomuceno <span>Clínica</span></a>
+  <nav class="nav-links">
+    <a href="#servicos">Procedimentos</a>
+    <a href="#quiz">Descubra o ideal</a>
+    <a href="#depoimentos">Resultados</a>
+    <a href="#contato" class="nav-cta">Agendar avaliação</a>
+  </nav>
+  <button class="nav-toggle" id="navToggle" aria-label="Menu"><span></span><span></span><span></span></button>
+</header>
+
+<!-- ============ HERO PHOTO (tela 1) ============ -->
+<section class="hero-photo">
+  <div class="hp-glow"></div>
+  <div class="container">
+    <div class="hp-copy">
+      <span class="eyebrow">Clínica Nepomuceno · Brasília-DF</span>
+      <h1>Desperte a <em>beleza</em> que já é sua.</h1>
+      <p class="lead">Depilação a laser, estética facial e corporal com protocolos seguros e resultados que você sente na pele, do primeiro diagnóstico à última sessão.</p>
+      <div class="hp-cta-row">
+        <a href="#contato" class="btn btn-dark">Agendar avaliação</a>
+        <a href="#servicos" class="btn btn-ghost">Ver procedimentos</a>
+      </div>
+      <div class="hp-icons">
+        <div class="hp-icon-item">
+          <div class="hp-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 2l8 4v6c0 5-3.4 8.6-8 10-4.6-1.4-8-5-8-10V6l8-4z"/></svg></div>
+          <span>Protocolos seguros e monitorados</span>
+        </div>
+        <div class="hp-icon-item">
+          <div class="hp-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 2l2.5 6.5L21 11l-6.5 2.5L12 20l-2.5-6.5L3 11l6.5-2.5z"/></svg></div>
+          <span>Tecnologia de última geração</span>
+        </div>
+        <div class="hp-icon-item">
+          <div class="hp-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 21c1.5-4.5 5-6 7-6s5.5 1.5 7 6"/></svg></div>
+          <span>Equipe especializada e atenta</span>
+        </div>
+      </div>
+    </div>
+    <div class="hp-visual">
+      <div class="hp-photo-frame">
+        <img src="hero-foto.jpg" alt="Cliente Clínica Nepomuceno">
+      </div>
+    </div>
+  </div>
+  <div class="scroll-hint"><span>Scroll</span><div class="line"></div></div>
+</section>
+
+<!-- ============ HERO INTRO (tela 2) ============ -->
+<section class="hero">
+  <div class="texture"></div>
+  <div class="container">
+    <div>
+      <span class="eyebrow">Clínica Nepomuceno · Brasília-DF</span>
+      <h1>Tecnologia que cuida da sua pele com a <em>delicadeza</em> que ela merece.</h1>
+      <p class="lead">Depilação a laser, estética facial e corporal com protocolos seguros e acompanhamento próximo, do primeiro diagnóstico ao resultado que você sente na pele.</p>
+      <div class="cta-row">
+        <a href="#contato" class="btn btn-primary">Agendar avaliação
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+        </a>
+        <a href="#servicos" class="btn btn-ghost">Ver procedimentos
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <svg class="ring-draw" viewBox="0 0 300 300">
+        <circle cx="150" cy="150" r="142"/>
+        <circle cx="150" cy="150" r="120"/>
+        <circle cx="150" cy="150" r="98"/>
+      </svg>
+      <div class="hero-portrait">
+        <svg class="mark" viewBox="0 0 100 100" fill="none" stroke="#C9A227" stroke-width="1.4">
+          <path d="M50 12c-12 14-20 26-20 40a20 20 0 0040 0c0-14-8-26-20-40z"/>
+          <circle cx="50" cy="52" r="4" fill="#C9A227" stroke="none"/>
+        </svg>
+      </div>
+      <div class="hero-float-tag">
+        <span class="dot"></span>
+        <div>
+          <strong>Avaliação personalizada</strong>
+          <span>protocolo pensado para sua pele</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BENEFITS ============ -->
+<section class="benefits">
+  <div class="container">
+    <div class="benefit-item">
+      <div class="benefit-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><path d="M12 2l2.5 6.5L21 11l-6.5 2.5L12 20l-2.5-6.5L3 11l6.5-2.5z"/></svg></div>
+      <div><h4>Tecnologia de ponta</h4><p>Equipamentos de última geração</p></div>
+    </div>
+    <div class="benefit-item">
+      <div class="benefit-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><path d="M12 2l8 4v6c0 5-3.4 8.6-8 10-4.6-1.4-8-5-8-10V6l8-4z"/></svg></div>
+      <div><h4>Protocolos seguros</h4><p>Procedimentos indolores e monitorados</p></div>
+    </div>
+    <div class="benefit-item">
+      <div class="benefit-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 21c1.5-4.5 5-6 7-6s5.5 1.5 7 6"/></svg></div>
+      <div><h4>Equipe especializada</h4><p>Profissionais capacitados e atualizados</p></div>
+    </div>
+    <div class="benefit-item">
+      <div class="benefit-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></div>
+      <div><h4>Acompanhamento contínuo</h4><p>Do diagnóstico ao resultado final</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SERVICES ============ -->
+<section class="services section-pad" id="servicos">
+  <div class="container">
+    <div class="section-head reveal">
+      <svg class="divider-ring" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46"/><circle cx="50" cy="50" r="34"/></svg>
+      <span class="eyebrow">Procedimentos</span>
+      <h2>Três frentes de cuidado, um só padrão de precisão</h2>
+      <p>Cada procedimento começa com uma avaliação individual — o que muda é a técnica, não o cuidado.</p>
+    </div>
+
+    <div class="service-grid">
+      <article class="service-card reveal" data-card>
+        <span class="service-num">01 — Laser</span>
+        <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#9C7A16" stroke-width="1.6"><path d="M4 12h13M17 8l4 4-4 4"/></svg></div>
+        <h3>Depilação a Laser</h3>
+        <p>Sessões rápidas e progressivas para pele lisa por muito mais tempo, com tecnologia adaptada a diferentes tipos de pele.</p>
+        <div class="service-more">
+          <ul>
+            <li>Avaliação prévia do tipo de pele e pelo</li>
+            <li>Rosto, axilas, pernas, corpo inteiro</li>
+            <li>Protocolo indolor com resfriamento</li>
+            <li>Plano de sessões personalizado</li>
+          </ul>
+        </div>
+        <span class="service-toggle">Saiba mais <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></span>
+      </article>
+
+      <article class="service-card reveal" data-card>
+        <span class="service-num">02 — Facial</span>
+        <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#9C7A16" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M9 10h.01M15 10h.01M8 15c1.2 1.2 2.6 1.8 4 1.8s2.8-.6 4-1.8"/></svg></div>
+        <h3>Estética Facial</h3>
+        <p>Limpeza de pele, peelings e protocolos anti-idade para uma pele com aparência mais uniforme e descansada.</p>
+        <div class="service-more">
+          <ul>
+            <li>Limpeza de pele profunda</li>
+            <li>Peeling químico e físico</li>
+            <li>Protocolos de rejuvenescimento</li>
+            <li>Hidratação e revitalização</li>
+          </ul>
+        </div>
+        <span class="service-toggle">Saiba mais <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></span>
+      </article>
+
+      <article class="service-card reveal" data-card>
+        <span class="service-num">03 — Corporal</span>
+        <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#9C7A16" stroke-width="1.6"><path d="M12 3v3M8 21h8M9 9a3 3 0 116 0c0 2-1.5 3-1.5 5H10.5c0-2-1.5-3-1.5-5z"/></svg></div>
+        <h3>Estética Corporal</h3>
+        <p>Protocolos para modelagem corporal, gordura localizada e firmeza da pele, com acompanhamento de evolução.</p>
+        <div class="service-more">
+          <ul>
+            <li>Tratamento de gordura localizada</li>
+            <li>Firmeza e textura da pele</li>
+            <li>Protocolos de contorno corporal</li>
+            <li>Avaliação de evolução por etapas</li>
+          </ul>
+        </div>
+        <span class="service-toggle">Saiba mais <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></span>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ QUIZ (elemento gamificado central) ============ -->
+<!--
+  Escolha do elemento gamificado: um quiz de "procedimento ideal" com barra de progresso,
+  em vez de roleta de benefício ou contador animado.
+  Motivo: a roleta remete a sorteio/mecânica de cassino, o que enfraquece o posicionamento
+  premium da clínica; o contador é passivo (não coleta intenção do visitante). O quiz, por outro
+  lado, replica em formato leve a própria lógica de avaliação da clínica — pergunta, entende,
+  recomenda — e termina qualificando o lead com uma recomendação personalizada antes de
+  enviá-lo ao WhatsApp, o que tende a gerar contatos mais prontos para agendar.
+-->
+<section class="quiz-section section-pad" id="quiz">
+  <svg class="ring-motif" viewBox="0 0 400 400" style="width:400px; height:400px; top:-80px; left:-120px;"><circle cx="200" cy="200" r="180"/><circle cx="200" cy="200" r="150"/></svg>
+  <div class="container">
+    <div class="section-head reveal">
+      <svg class="divider-ring" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" stroke="#E4C567"/><circle cx="50" cy="50" r="34" stroke="#E4C567"/></svg>
+      <span class="eyebrow">Quiz rápido</span>
+      <h2>Descubra o procedimento ideal para você</h2>
+      <p>Três perguntas para entender sua queixa principal e te indicar por onde começar.</p>
+    </div>
+
+    <div class="quiz-box reveal" id="quizBox">
+      <div class="quiz-progress-wrap">
+        <div class="quiz-progress-track"><div class="quiz-progress-fill" id="quizProgress"></div></div>
+        <div class="quiz-meta"><span id="quizStepLabel">Pergunta 1 de 3</span><span id="quizPercent">0%</span></div>
+      </div>
+
+      <div class="quiz-step active" data-step="1">
+        <h3>Qual sua principal queixa hoje?</h3>
+        <div class="quiz-options">
+          <button class="quiz-option" data-value="laser">Pelos indesejados <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg></button>
+          <button class="quiz-option" data-value="facial">Flacidez ou textura da pele <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg></button>
+          <button class="quiz-option" data-value="corporal">Gordura localizada <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg></button>
+          <button class="quiz-option" data-value="indefinido">Ainda não sei bem <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg></button>
+        </div>
+      </div>
+
+      <div class="quiz-step" data-step="2">
+        <h3>Onde você sente mais incômodo?</h3>
+        <div class="quiz-options">
+          <button class="quiz-option" data-value="rosto">Rosto</button>
+          <button class="quiz-option" data-value="corpo">Corpo</button>
+          <button class="quiz-option" data-value="ambos">Rosto e corpo</button>
+        </div>
+      </div>
+
+      <div class="quiz-step" data-step="3">
+        <h3>Como está sua rotina de cuidados hoje?</h3>
+        <div class="quiz-options">
+          <button class="quiz-option" data-value="iniciante">Nunca fiz nenhum procedimento</button>
+          <button class="quiz-option" data-value="intermediario">Já fiz alguns cuidados isolados</button>
+          <button class="quiz-option" data-value="avancado">Sigo uma rotina de estética</button>
+        </div>
+      </div>
+
+      <div class="quiz-result" id="quizResult">
+        <svg class="ring-result" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46"/><circle cx="50" cy="50" r="34"/></svg>
+        <span class="result-tag">Recomendação personalizada</span>
+        <h3 id="resultTitle">Depilação a Laser</h3>
+        <p id="resultText">Pelo que você respondeu, esse procedimento tende a trazer o resultado mais próximo do que você busca.</p>
+        <a href="#" class="btn btn-primary" id="resultCta">Agendar avaliação sobre isso
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+        </a>
+        <br>
+        <button class="quiz-restart" id="quizRestart">Refazer o quiz</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SOCIAL PROOF ============ -->
+<section class="section-pad" id="depoimentos">
+  <div class="container">
+    <div class="section-head reveal">
+      <svg class="divider-ring" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46"/><circle cx="50" cy="50" r="34"/></svg>
+      <span class="eyebrow">Resultados</span>
+      <h2>O que quem passou pela clínica tem a dizer</h2>
+    </div>
+
+    <div class="proof-stats reveal">
+      <div class="proof-stat"><strong>[NÚMERO DE RESULTADOS]+</strong><span>procedimentos realizados</span></div>
+      <div class="proof-stat"><strong>[NÚMERO DE RESULTADOS]</strong><span>anos de atuação em Brasília</span></div>
+      <div class="proof-stat"><strong>[NÚMERO DE RESULTADOS]</strong><span>avaliação média das pacientes</span></div>
+    </div>
+
+    <div class="proof-grid">
+      <div class="proof-card reveal">
+        <div class="proof-stars">
+          <svg viewBox="0 0 20 20"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.2L10 14.9 4.4 18l1.4-6.2L1 7.5l6.4-.6z"/></svg>
+          <svg viewBox="0 0 20 20"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.2L10 14.9 4.4 18l1.4-6.2L1 7.5l6.4-.6z"/></svg>
+          <svg viewBox="0 0 20 20"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.2L10 14.9 4.4 18l1.4-6.2L1 7.5l6.4-.6z"/></svg>
+          <svg viewBox="0 0 20 20"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.2L10 14.9 4.4 18l1.4-6.2L1 7.5l6.4-.6z"/></svg>
+          <svg viewBox="0 0 20 20"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.2L10 14.9 4.4 18l1.4-6.2L1 7.5l6.4-.6z"/></svg>
+        </div>
+        <p>"[DEPOIMENTO]"</p>
+        <div class="proof-author">
+          <div class="proof-avatar">N</div>
+          <div><strong>[NOME DA PACIENTE]</strong><span>Depilação a laser</span></div>
+        </div>
+      </div>
+
+      <div class="proof-card reveal">
+        <div class="proof-stars">
+          <svg viewBox="0 0 20 20"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.2L10 14.9 4.4 18l1.4-6.2L1 7.5l6.4-.6z"/></svg>
+          <svg viewBox="0 0 20 20"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.2L10 14.9 4.4 18l1.4-6.2L1 7.5l6.4-.6z"/></svg>
+          <svg viewBox="0 0 20 20"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.2L10 14.9 4.4 18l1.4-6.2L1 7.5l6.4-.6z"/></svg>
+          <svg viewBox="0 0 20 20"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.2L10 14.9 4.4 18l1.4-6.2L1 7.5l6.4-.6z"/></svg>
+          <svg viewBox="0 0 20 20"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.2L10 14.9 4.4 18l1.4-6.2L1 7.5l6.4-.6z"/></svg>
+        </div>
+        <p>"[DEPOIMENTO]"</p>
+        <div class="proof-author">
+          <div class="proof-avatar">N</div>
+          <div><strong>[NOME DA PACIENTE]</strong><span>Estética facial</span></div>
+        </div>
+      </div>
+
+      <div class="proof-card reveal">
+        <div class="proof-stars">
+          <svg viewBox="0 0 20 20"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.2L10 14.9 4.4 18l1.4-6.2L1 7.5l6.4-.6z"/></svg>
+          <svg viewBox="0 0 20 20"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.2L10 14.9 4.4 18l1.4-6.2L1 7.5l6.4-.6z"/></svg>
+          <svg viewBox="0 0 20 20"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.2L10 14.9 4.4 18l1.4-6.2L1 7.5l6.4-.6z"/></svg>
+          <svg viewBox="0 0 20 20"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.2L10 14.9 4.4 18l1.4-6.2L1 7.5l6.4-.6z"/></svg>
+          <svg viewBox="0 0 20 20"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.2L10 14.9 4.4 18l1.4-6.2L1 7.5l6.4-.6z"/></svg>
+        </div>
+        <p>"[DEPOIMENTO]"</p>
+        <div class="proof-author">
+          <div class="proof-avatar">N</div>
+          <div><strong>[NOME DA PACIENTE]</strong><span>Estética corporal</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FINAL CTA ============ -->
+<section class="final-cta section-pad" id="contato">
+  <div class="container">
+    <div class="final-wrap reveal">
+      <div class="final-copy">
+        <span class="eyebrow">Vamos começar</span>
+        <h2>Sua avaliação começa com uma conversa</h2>
+        <p>Conte um pouco sobre o que você procura e nossa equipe retorna para marcar sua avaliação — sem compromisso.</p>
+        <a href="https://wa.me/[TELEFONE/WHATSAPP]" target="_blank" class="whatsapp-direct">
+          <svg viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.87.5 3.6 1.4 5.1L2 22l5.15-1.5a9.86 9.86 0 004.9 1.3h.01c5.46 0 9.9-4.45 9.9-9.91S17.5 2 12.04 2zm5.8 14.13c-.24.68-1.4 1.32-1.94 1.4-.5.08-1.14.11-1.83-.12-.42-.13-.96-.31-1.66-.6-2.92-1.26-4.83-4.2-4.98-4.4-.15-.2-1.2-1.6-1.2-3.05 0-1.45.76-2.16 1.03-2.46.27-.3.6-.37.8-.37.2 0 .4 0 .58.01.19.01.44-.07.68.53.25.6.85 2.08.92 2.23.07.15.12.33.02.53-.1.2-.15.32-.3.5-.15.18-.32.4-.45.53-.15.15-.31.32-.14.62.18.3.79 1.3 1.7 2.1 1.17 1.03 2.16 1.36 2.46 1.51.3.15.48.13.65-.07.18-.2.75-.87.95-1.17.2-.3.4-.25.68-.15.28.1 1.77.83 2.07.98.3.15.5.22.57.35.08.13.08.75-.16 1.43z"/></svg>
+          Chamar no WhatsApp
+        </a>
+      </div>
+
+      <div class="final-form">
+        <h3>Ou prefere que a gente entre em contato?</h3>
+        <form id="leadForm">
+          <div class="field">
+            <label for="name">Nome</label>
+            <input type="text" id="name" placeholder="Seu nome" required>
+          </div>
+          <div class="field">
+            <label for="phone">Telefone</label>
+            <input type="tel" id="phone" placeholder="(61) 90000-0000" required>
+          </div>
+          <div class="field">
+            <label for="procedure">Procedimento de interesse</label>
+            <select id="procedure" required>
+              <option value="" disabled selected>Selecione uma opção</option>
+              <option value="Depilação a Laser">Depilação a Laser</option>
+              <option value="Estética Facial">Estética Facial</option>
+              <option value="Estética Corporal">Estética Corporal</option>
+              <option value="Ainda não sei">Ainda não sei</option>
+            </select>
+          </div>
+          <button type="submit" class="submit-btn">Solicitar contato</button>
+          <p class="form-note">Ao enviar, você será redirecionado ao WhatsApp com seus dados preenchidos.</p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <span class="logo">Nepomuceno <span style="color:#E4C567">Clínica</span></span>
+        <p>Estética & Laser em Brasília-DF. Tecnologia segura e resultados acompanhados de perto.</p>
+        <div class="social-row">
+          <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+          <a href="#" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.5 1.3 5L2 22l5.2-1.3c1.4.8 3.1 1.3 4.8 1.3 5.5 0 10-4.5 10-10S17.5 2 12 2z"/></svg></a>
+          <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M15 3h-2a5 5 0 00-5 5v2H6v4h2v7h4v-7h3l1-4h-4V8a1 1 0 011-1h3z"/></svg></a>
+        </div>
+      </div>
+      <div>
+        <h5>Navegação</h5>
+        <ul>
+          <li><a href="#servicos">Procedimentos</a></li>
+          <li><a href="#quiz">Descubra o ideal</a></li>
+          <li><a href="#depoimentos">Resultados</a></li>
+          <li><a href="#contato">Agendar avaliação</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Contato</h5>
+        <ul>
+          <li>Brasília-DF</li>
+          <li>[ENDEREÇO DA CLÍNICA]</li>
+          <li>[TELEFONE/WHATSAPP]</li>
+          <li>[EMAIL DE CONTATO]</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Clínica Nepomuceno · Estética & Laser. Todos os direitos reservados.</span>
+      <span>Brasília-DF</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---- nav scroll state ---- */
+  const nav = document.getElementById('siteNav');
+  const beamFill = document.getElementById('beamFill');
+  function onScroll(){
+    nav.classList.toggle('scrolled', window.scrollY > 40);
+    const h = document.documentElement;
+    const scrollPct = (h.scrollTop || document.body.scrollTop) / ((h.scrollHeight || document.body.scrollHeight) - h.clientHeight) * 100;
+    beamFill.style.height = Math.min(100, Math.max(0, scrollPct)) + '%';
+  }
+  document.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  /* ---- mobile nav toggle (simple show/hide of links) ---- */
+  const navToggle = document.getElementById('navToggle');
+  const navLinks = document.querySelector('.nav-links');
+  navToggle.addEventListener('click', function(){
+    const isOpen = navLinks.style.display === 'flex';
+    navLinks.style.cssText = isOpen ? '' : 'display:flex; position:fixed; top:64px; left:0; right:0; flex-direction:column; background:#FBF7F0; padding:24px 32px; gap:18px; box-shadow:0 10px 30px rgba(0,0,0,0.08);';
+    navToggle.classList.toggle('open', !isOpen);
+  });
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    if (window.innerWidth <= 860) navLinks.style.display = '';
+  }));
+
+  /* ---- scroll reveal ---- */
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting){
+        setTimeout(() => entry.target.classList.add('in-view'), i * 60);
+        io.unobserve(entry.target);
+      }
+    });
+  }, {threshold:0.15});
+  revealEls.forEach(el => io.observe(el));
+
+  /* ---- service card expand ---- */
+  document.querySelectorAll('[data-card]').forEach(card => {
+    card.addEventListener('click', () => {
+      const wasOpen = card.classList.contains('open');
+      document.querySelectorAll('[data-card]').forEach(c => c.classList.remove('open'));
+      if (!wasOpen) card.classList.add('open');
+    });
+  });
+
+  /* ---- quiz logic ---- */
+  const quizBox = document.getElementById('quizBox');
+  const steps = Array.from(quizBox.querySelectorAll('.quiz-step'));
+  const resultPanel = document.getElementById('quizResult');
+  const progressFill = document.getElementById('quizProgress');
+  const stepLabel = document.getElementById('quizStepLabel');
+  const percentLabel = document.getElementById('quizPercent');
+  const totalSteps = steps.length;
+  let currentStep = 0;
+  const answers = {};
+
+  const RESULTS = {
+    laser: {
+      title: "Depilação a Laser",
+      text: "Pelo que você respondeu, um protocolo de depilação a laser tende a trazer o resultado mais próximo do que você busca — pele lisa por mais tempo, com sessões acompanhadas de perto.",
+      whats: "Olá! Fiz o quiz do site da Clínica Nepomuceno e recebi a recomendação de Depilação a Laser. Gostaria de agendar uma avaliação."
+    },
+    facial: {
+      title: "Estética Facial",
+      text: "Sua resposta aponta para um protocolo de estética facial — combinando limpeza de pele, peelings e cuidados focados em textura e viço da pele do rosto.",
+      whats: "Olá! Fiz o quiz do site da Clínica Nepomuceno e recebi a recomendação de Estética Facial. Gostaria de agendar uma avaliação."
+    },
+    corporal: {
+      title: "Estética Corporal",
+      text: "Pelo que você contou, um protocolo de estética corporal é o caminho mais indicado — com foco em modelagem, firmeza e evolução acompanhada por etapas.",
+      whats: "Olá! Fiz o quiz do site da Clínica Nepomuceno e recebi a recomendação de Estética Corporal. Gostaria de agendar uma avaliação."
+    },
+    indefinido: {
+      title: "Avaliação Personalizada",
+      text: "Sem problema não saber por onde começar — é exatamente para isso que existe a avaliação inicial: vamos entender sua pele e montar o protocolo certo juntos.",
+      whats: "Olá! Fiz o quiz do site da Clínica Nepomuceno e ainda não tenho certeza do procedimento ideal. Gostaria de agendar uma avaliação para descobrir."
+    }
+  };
+
+  function updateProgress(){
+    const pct = Math.round((currentStep / totalSteps) * 100);
+    progressFill.style.width = pct + '%';
+    percentLabel.textContent = pct + '%';
+    stepLabel.textContent = currentStep < totalSteps ? `Pergunta ${currentStep + 1} de ${totalSteps}` : 'Concluído';
+  }
+
+  function showStep(index){
+    steps.forEach((s, i) => s.classList.toggle('active', i === index));
+  }
+
+  function showResult(){
+    steps.forEach(s => s.classList.remove('active'));
+    resultPanel.classList.add('active');
+    const key = answers.q1 in RESULTS ? answers.q1 : 'indefinido';
+    const r = RESULTS[key];
+    document.getElementById('resultTitle').textContent = r.title;
+    document.getElementById('resultText').textContent = r.text;
+    document.getElementById('resultCta').href = 'https://wa.me/[TELEFONE/WHATSAPP]?text=' + encodeURIComponent(r.whats);
+  }
+
+  quizBox.querySelectorAll('.quiz-option').forEach(btn => {
+    btn.addEventListener('click', () => {
+      answers['q' + (currentStep + 1)] = btn.dataset.value;
+      currentStep++;
+      updateProgress();
+      if (currentStep < totalSteps){
+        showStep(currentStep);
+      } else {
+        showResult();
+      }
+    });
+  });
+
+  document.getElementById('quizRestart').addEventListener('click', () => {
+    currentStep = 0;
+    Object.keys(answers).forEach(k => delete answers[k]);
+    resultPanel.classList.remove('active');
+    showStep(0);
+    updateProgress();
+  });
+
+  updateProgress();
+
+  /* ---- lead form -> whatsapp handoff ---- */
+  const leadForm = document.getElementById('leadForm');
+  leadForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    const name = document.getElementById('name').value.trim();
+    const phone = document.getElementById('phone').value.trim();
+    const procedure = document.getElementById('procedure').value;
+    const msg = `Olá! Meu nome é ${name} (${phone}). Tenho interesse em ${procedure} e gostaria de agendar uma avaliação na Clínica Nepomuceno.`;
+    window.open('https://wa.me/[TELEFONE/WHATSAPP]?text=' + encodeURIComponent(msg), '_blank');
+  });
+
+})();
+</script>
+</body>
+</html>
