@@ -13,6 +13,7 @@
     --gold: #C9A227;
     --gold-deep: #9C7A16;
     --gold-light: #E4C567;
+    --gold-text: #8A6A12; /* dourado escurecido só para texto pequeno sobre fundo claro — legibilidade AA */
     --cream: #FBF7F0;
     --beige: #F0E6D6;
     --beige-deep: #E4D5B8;
@@ -82,7 +83,7 @@
     padding:12px 32px; box-shadow:0 1px 0 var(--line);
   }
   .logo{font-family:'Playfair Display',serif; font-size:1.15rem; font-weight:600; letter-spacing:0.02em;}
-  .logo span{color:var(--gold-deep);}
+  .logo span{color:var(--gold-text);}
   .nav-links{display:flex; gap:32px; font-size:0.88rem; letter-spacing:0.02em;}
   .nav-links a{position:relative; padding-bottom:4px;}
   .nav-links a::after{
@@ -115,8 +116,8 @@
   }
   .eyebrow{
     display:inline-flex; align-items:center; gap:10px;
-    font-size:0.72rem; letter-spacing:0.18em; text-transform:uppercase; color:var(--gold-deep);
-    font-weight:600; margin-bottom:22px;
+    font-size:0.72rem; letter-spacing:0.18em; text-transform:uppercase; color:var(--gold-text);
+    font-weight:700; margin-bottom:22px;
     opacity:0; transform:translateY(14px); animation:riseIn 0.9s var(--ease) 0.15s forwards;
   }
   .eyebrow::before{content:''; width:26px; height:1px; background:var(--gold);}
@@ -134,10 +135,10 @@
     display:inline-flex; align-items:center; gap:10px; padding:15px 28px; border-radius:999px;
     font-size:0.92rem; font-weight:600; transition:all 0.35s var(--ease); white-space:nowrap;
   }
-  .btn-primary{background:var(--gold); color:var(--white); box-shadow:0 12px 24px -10px rgba(201,162,39,0.55);}
-  .btn-primary:hover{background:var(--gold-deep); transform:translateY(-2px); box-shadow:0 16px 28px -10px rgba(156,122,22,0.6);}
+  .btn-primary{background:var(--gold); color:var(--ink); box-shadow:0 12px 24px -10px rgba(201,162,39,0.55);}
+  .btn-primary:hover{background:var(--gold-light); transform:translateY(-2px); box-shadow:0 16px 28px -10px rgba(156,122,22,0.6);}
   .btn-ghost{border:1px solid var(--line); color:var(--ink); background:var(--white);}
-  .btn-ghost:hover{border-color:var(--gold); color:var(--gold-deep); transform:translateY(-2px);}
+  .btn-ghost:hover{border-color:var(--gold); color:var(--gold-text); transform:translateY(-2px);}
   .btn svg{width:16px; height:16px; transition:transform 0.3s var(--ease);}
   .btn:hover svg{transform:translateX(3px);}
 
@@ -180,6 +181,49 @@
     .hero .container{grid-template-columns:1fr; text-align:left;}
     .hero-visual{max-width:340px; margin:20px auto 0;}
     .hero{padding-top:100px;}
+  }
+
+  /* ============ CORTINA / PAREDE QUE ABRE (tela 1) ============ */
+  .curtain{ position:absolute; inset:0; z-index:20; display:flex; pointer-events:none; }
+  .curtain-panel{
+    width:50%; height:100%; position:relative; overflow:hidden;
+    background:
+      radial-gradient(circle at 50% 50%, rgba(228,197,103,0.10), transparent 60%),
+      linear-gradient(160deg, #2f2419 0%, var(--ink) 55%, #180f0a 100%);
+  }
+  .curtain-panel::before{
+    content:''; position:absolute; inset:0; opacity:0.5; mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.79  0 0 0 0 0.64  0 0 0 0 0.15  0 0 0 0.05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  .curtain-left{ border-right:1px solid rgba(228,197,103,0.3); }
+  .curtain-right{ border-left:1px solid rgba(228,197,103,0.3); }
+  .curtain-ring{
+    position:absolute; top:50%; width:210px; height:210px; border-radius:50%;
+    border:1px solid var(--gold-light); transform:translateY(-50%); opacity:0.85;
+  }
+  .curtain-ring::after{
+    content:''; position:absolute; inset:22px; border-radius:50%; border:1px solid rgba(228,197,103,0.45);
+  }
+  .curtain-left .curtain-ring{ right:-105px; }
+  .curtain-right .curtain-ring{ left:-105px; }
+  .curtain-wordmark{
+    position:absolute; top:50%; transform:translateY(-50%);
+    font-family:'Playfair Display',serif; font-weight:600; font-size:clamp(2.2rem,6vw,4.4rem);
+    color:var(--beige); white-space:nowrap; letter-spacing:0.02em;
+  }
+  .curtain-left .curtain-wordmark{ right:24px; }
+  .curtain-right .curtain-wordmark{ left:24px; }
+  .curtain-tag{
+    position:absolute; bottom:44px; left:0; right:0; text-align:center;
+    font-size:0.7rem; letter-spacing:0.24em; text-transform:uppercase; color:rgba(240,230,214,0.55);
+  }
+  .curtain-left .curtain-tag{ text-align:right; padding-right:36px; }
+  .curtain-right .curtain-tag{ text-align:left; padding-left:36px; }
+  @media (max-width:760px){
+    .curtain-wordmark{ font-size:1.5rem; }
+    .curtain-ring{ width:130px; height:130px; }
+    .curtain-left .curtain-ring{ right:-65px; } .curtain-right .curtain-ring{ left:-65px; }
+    .curtain-tag{ display:none; }
   }
 
   /* ============ HERO PHOTO (tela 1 — estilo referência) ============ */
@@ -242,11 +286,11 @@
   }
   .scroll-hint{
     position:absolute; bottom:22px; left:50%; transform:translateX(-50%);
-    display:flex; flex-direction:column; align-items:center; gap:8px; z-index:3;
+    display:flex; flex-direction:column; align-items:center; gap:8px; z-index:30;
     opacity:0; animation:fadeIn 1s var(--ease) 1.4s forwards;
   }
-  .scroll-hint span{font-size:0.68rem; letter-spacing:0.16em; text-transform:uppercase; color:var(--ink-soft);}
-  .scroll-hint .line{width:1px; height:34px; background:var(--line); position:relative; overflow:hidden;}
+  .scroll-hint span{font-size:0.68rem; letter-spacing:0.16em; text-transform:uppercase; color:rgba(240,230,214,0.75);}
+  .scroll-hint .line{width:1px; height:34px; background:rgba(228,197,103,0.3); position:relative; overflow:hidden;}
   .scroll-hint .line::after{
     content:''; position:absolute; top:-100%; left:0; width:100%; height:100%; background:var(--gold);
     animation:scrollLine 1.8s ease-in-out infinite;
@@ -311,7 +355,7 @@
     transition:transform 0.45s var(--ease), box-shadow 0.45s var(--ease), border-color 0.45s var(--ease);
   }
   .service-card:hover{transform:translateY(-8px); box-shadow:var(--shadow); border-color:var(--gold-light);}
-  .service-num{font-family:'Playfair Display',serif; font-size:0.78rem; color:var(--gold); letter-spacing:0.1em;}
+  .service-num{font-family:'Playfair Display',serif; font-size:0.78rem; font-weight:600; color:var(--gold-text); letter-spacing:0.1em;}
   .service-icon{
     width:52px; height:52px; border-radius:50%; background:var(--cream); display:flex; align-items:center; justify-content:center;
     margin:16px 0 20px; transition:background 0.4s var(--ease);
@@ -328,7 +372,7 @@
   .service-more li{font-size:0.86rem; color:var(--ink-soft); padding:4px 0 4px 18px; position:relative;}
   .service-more li::before{content:''; position:absolute; left:0; top:12px; width:8px; height:1px; background:var(--gold);}
   .service-toggle{
-    display:inline-flex; align-items:center; gap:6px; font-size:0.82rem; color:var(--gold-deep); font-weight:600; margin-top:18px;
+    display:inline-flex; align-items:center; gap:6px; font-size:0.82rem; color:var(--gold-text); font-weight:700; margin-top:18px;
   }
   .service-toggle svg{width:13px; height:13px; transition:transform 0.4s var(--ease);}
   .service-card.open .service-toggle svg{transform:rotate(180deg);}
@@ -486,8 +530,23 @@
 </header>
 
 <!-- ============ HERO PHOTO (tela 1) ============ -->
-<section class="hero-photo">
+<section class="hero-photo" id="heroPhoto">
   <div class="hp-glow"></div>
+
+  <!-- parede central que se abre para os dois lados conforme o scroll -->
+  <div class="curtain" id="curtain">
+    <div class="curtain-panel curtain-left">
+      <div class="curtain-ring"></div>
+      <span class="curtain-wordmark">Nepomuceno</span>
+      <span class="curtain-tag">Estética avançada</span>
+    </div>
+    <div class="curtain-panel curtain-right">
+      <div class="curtain-ring"></div>
+      <span class="curtain-wordmark">Clínica</span>
+      <span class="curtain-tag">Brasília — DF</span>
+    </div>
+  </div>
+
   <div class="container">
     <div class="hp-copy">
       <span class="eyebrow">Clínica Nepomuceno · Brasília-DF</span>
@@ -518,47 +577,7 @@
       </div>
     </div>
   </div>
-  <div class="scroll-hint"><span>Scroll</span><div class="line"></div></div>
-</section>
-
-<!-- ============ HERO INTRO (tela 2) ============ -->
-<section class="hero">
-  <div class="texture"></div>
-  <div class="container">
-    <div>
-      <span class="eyebrow">Clínica Nepomuceno · Brasília-DF</span>
-      <h1>Tecnologia que cuida da sua pele com a <em>delicadeza</em> que ela merece.</h1>
-      <p class="lead">Depilação a laser, estética facial e corporal com protocolos seguros e acompanhamento próximo, do primeiro diagnóstico ao resultado que você sente na pele.</p>
-      <div class="cta-row">
-        <a href="#contato" class="btn btn-primary">Agendar avaliação
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
-        </a>
-        <a href="#servicos" class="btn btn-ghost">Ver procedimentos
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>
-        </a>
-      </div>
-    </div>
-    <div class="hero-visual">
-      <svg class="ring-draw" viewBox="0 0 300 300">
-        <circle cx="150" cy="150" r="142"/>
-        <circle cx="150" cy="150" r="120"/>
-        <circle cx="150" cy="150" r="98"/>
-      </svg>
-      <div class="hero-portrait">
-        <svg class="mark" viewBox="0 0 100 100" fill="none" stroke="#C9A227" stroke-width="1.4">
-          <path d="M50 12c-12 14-20 26-20 40a20 20 0 0040 0c0-14-8-26-20-40z"/>
-          <circle cx="50" cy="52" r="4" fill="#C9A227" stroke="none"/>
-        </svg>
-      </div>
-      <div class="hero-float-tag">
-        <span class="dot"></span>
-        <div>
-          <strong>Avaliação personalizada</strong>
-          <span>protocolo pensado para sua pele</span>
-        </div>
-      </div>
-    </div>
-  </div>
+  <div class="scroll-hint"><span>Role para abrir</span><div class="line"></div></div>
 </section>
 
 <!-- ============ BENEFITS ============ -->
@@ -860,9 +879,36 @@
   </div>
 </footer>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script>
 (function(){
   "use strict";
+
+  /* ---- cortina / parede que abre para os dois lados no scroll ---- */
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (window.gsap && window.ScrollTrigger && !reduceMotion) {
+    gsap.registerPlugin(ScrollTrigger);
+    const left = document.querySelector('.curtain-left');
+    const right = document.querySelector('.curtain-right');
+
+    gsap.timeline({
+      scrollTrigger: {
+        trigger: '#heroPhoto',
+        start: 'top top',
+        end: '+=85%',
+        scrub: 0.4,
+        pin: true,
+        anticipatePin: 1
+      }
+    })
+    .to(left, { xPercent: -100, ease: 'none' }, 0)
+    .to(right, { xPercent: 100, ease: 'none' }, 0);
+  } else {
+    // sem suporte a scroll-trigger (ou reduced motion): abre a parede de forma simples e some
+    const curtain = document.getElementById('curtain');
+    if (curtain) curtain.style.display = 'none';
+  }
 
   /* ---- nav scroll state ---- */
   const nav = document.getElementById('siteNav');
